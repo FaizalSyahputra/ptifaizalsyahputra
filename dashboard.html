@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HP Market - Dashboard Penjual</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>FaizalCELL</h1>
+    </header>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="dashboard.html">Dashboard Penjual</a>
+    </nav>
+    <main>
+        <section class="dashboard-section">
+            <h2>Kelola Produk</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Produk</th>
+                        <th>Harga</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Samsung Galaxy S24 Ultra</td>
+                        <td>Rp 15,000,000</td>
+                        <td>Tersedia</td>
+                        <td>
+                            <button class="btn">Edit</button>
+                            <button class="btn btn-danger">Hapus</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>iPhone 13</td>
+                        <td>Rp 9,000,000</td>
+                        <td>Tersedia</td>
+                        <td>
+                            <button class="btn">Edit</button>
+                            <button class="btn btn-danger">Hapus</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Xiaomi 15T</td>
+                        <td>Rp 5,000,000</td>
+                        <td>Tersedia</td>
+                        <td>
+                            <button class="btn">Edit</button>
+                            <button class="btn btn-danger">Hapus</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Huawei Mate XT Fold 3</td>
+                        <td>Rp 25,000,000</td>
+                        <td>Tersedia</td>
+                        <td>
+                            <button class="btn">Edit</button>
+                            <button class="btn btn-danger">Hapus</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Lihat Pesanan</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Pesanan</th>
+                        <th>Produk</th>
+                        <th>Pembeli</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#001</td>
+                        <td>Samsung Galaxy S24 Ultra</td>
+                        <td>Rasya</td>
+                        <td>Dalam Proses</td>
+                    </tr>
+                    <tr>
+                        <td>#002</td>
+                        <td>iPhone 13</td>
+                        <td>Nopal</td>
+                        <td>Dikirim</td>
+                    </tr>
+                    <tr>
+                        <td>#003</td>
+                        <td>Xiaomi 15T</td>
+                        <td>Zidni</td>
+                        <td>Dalam Proses</td>
+                    </tr>
+                    <tr>
+                        <td>#004</td>
+                        <td>Huawei Mate XT Fold 3</td>
+                        <td>Zikriy</td>
+                        <td>Dikirim</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Lihat Pendapatan</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <div style="background: #f8f9fa; padding: 1rem; border-radius: 10px; text-align: center;">
+                    <h3>Total Pendapatan</h3>
+                    <p style="font-size: 2rem; color: #27ae60;">Rp 54,000,000</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 1rem; border-radius: 10px; text-align: center;">
+                    <h3>Pesanan Bulan Ini</h3>
+                    <p style="font-size: 2rem; color: #3498db;">4</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 1rem; border-radius: 10px; text-align: center;">
+                    <h3>Produk Terjual</h3>
+                    <p style="font-size: 2rem; color: #e74c3c;">4</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Balas Chat</h2>
+            <div class="chat-messages">
+                <div><strong>Pembeli:</strong> SAYA MAU KOMPLAIN!</div>
+                <div><strong>Penjual:</strong> Ya, ada masalah apa?</div>
+                <div><strong>Pembeli:</strong> Tapi boong,Barangnya sangat bagus aku suka hehehe</div>
+                <div><strong>Penjual:</strong> Saya Kira ada masalah dengan barangnya/pengirimannya.</div>
+                <div><strong>Pembeli:</strong> Maaf saya cuman bercanda, hp di toko ini kualitas dan pengirimannya sangat bagus</div>
+                <div><strong>Penjual:</strong> Tentu, di FaizalCELL kita menjamin Kualitas barang ORIGIANAL jadi yang mau beli tidak akan ragu walaupun hp bekas juga</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" placeholder="Ketik pesan..." style="flex: 1;">
+                <button class="btn">Kirim</button>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

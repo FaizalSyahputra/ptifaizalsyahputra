@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaizalCELL - Detail Produk</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>FaizalCELL</h1>
+    </header>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="dashboard.html">Dashboard Penjual</a>
+    </nav>
+    <main>
+        <section id="productDetail">
+            <!-- Product details will be loaded here -->
+        </section>
+    </main>
+    <script src="script.js"></script>
+    <script src="chat_modal.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+        const product = getProductById(productId);
+
+        if (product) {
+            const productDetail = document.getElementById('productDetail');
+            productDetail.innerHTML = `
+                <div class="product-card" style="max-width: 600px; margin: 0 auto;">
+                    <img src="${product.image}" alt="${product.name}" style="max-width: 100%; height: auto;">
+                    <div class="content">
+                        <h3>${product.name}</h3>
+                        <p class="price">${formatCurrency(product.price)}</p>
+                        <p><strong>Merek:</strong> ${product.brand}</p>
+                        <p><strong>Kondisi:</strong> ${product.condition}</p>
+                        <p><strong>Spesifikasi:</strong> ${product.specs}</p>
+                        <p><strong>Rating:</strong> ${product.rating}/5 ⭐</p>
+                        <button class="btn" onclick="addToCart(${product.id})">Tambah ke Keranjang</button>
+                        <button class="btn btn-success" onclick="openChatModal('${product.name}')">💬 Chat Penjual</button>
+                    </div>
+                </div>
+            `;
+        } else {
+            document.getElementById('productDetail').innerHTML = '<p>Produk tidak ditemukan.</p>';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HP Market - Beranda</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>FaizalCELL</h1>
+    </header>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="dashboard.html">Dashboard Penjual</a>
+    </nav>
+    <main>
+        <section class="filters">
+            <h2>Cari dan Filter HP</h2>
+            <form id="filterForm">
+                <input type="text" id="search" placeholder="Cari nama HP...">
+                <select id="brand">
+                    <option value="">Semua Merek</option>
+                    <option value="Samsung">Samsung</option>
+                    <option value="Apple">Apple</option>
+                    <option value="Xiaomi">Xiaomi</option>
+                    <option value="Oppo">Oppo</option>
+                    <option value="Vivo">Vivo</option>
+                </select>
+                <input type="number" id="minPrice" placeholder="Harga Min">
+                <input type="number" id="maxPrice" placeholder="Harga Max">
+                <select id="condition">
+                    <option value="">Semua Kondisi</option>
+                    <option value="Baru">Baru</option>
+                    <option value="Bekas">Bekas</option>
+                </select>
+                <button type="submit" class="btn">Filter</button>
+            </form>
+        </section>
+        <section>
+            <h2>HP Populer</h2>
+            <div class="product-list" id="productList">
+                <!-- Products will be loaded here -->
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+    <script>
+        let currentProducts = [...products];
+
+        function displayProducts(productsToShow) {
+            const productList = document.getElementById('productList');
+            productList.innerHTML = '';
+            productsToShow.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}">
+                    <div class="content">
+                        <h3>${product.name}</h3>
+                        <p class="price">${formatCurrency(product.price)}</p>
+                        <p>Kondisi: ${product.condition}</p>
+                        <p>Rating: ${product.rating}/5 ⭐</p>
+                        <a href="product.html?id=${product.id}" class="btn">Lihat Detail</a>
+                    </div>
+                `;
+                productList.appendChild(productCard);
+            });
+        }
+
+        document.getElementById('filterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const searchQuery = document.getElementById('search').value;
+            const brand = document.getElementById('brand').value;
+            const minPrice = parseInt(document.getElementById('minPrice').value) || 0;
+            const maxPrice = parseInt(document.getElementById('maxPrice').value) || Infinity;
+            const condition = document.getElementById('condition').value;
+
+            let filtered = filterProducts(brand, minPrice, maxPrice, condition);
+            if (searchQuery) {
+                filtered = searchProducts(searchQuery).filter(p => filtered.includes(p));
+            }
+            currentProducts = filtered;
+            displayProducts(currentProducts);
+        });
+
+        // Initial display
+        displayProducts(products);
+    </script>
+</body>
+</html>
